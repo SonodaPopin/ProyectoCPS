@@ -34,6 +34,24 @@ Los certificados se generan con OpenSSL (CA propia + certificado del servidor cu
 nombre o IP del broker). Ni el archivo `passwd` ni las claves privadas se suben al repositorio
 (ver `.gitignore`).
 
-Prueba prevista antes de la presentación final (actividad A9): un cliente sin credenciales y otro con credenciales de
-`operador` intentan publicar en `planta/medicion`; ambos deben ser rechazados por el broker y el
-gemelo no debe registrar mensajes ajenos.
+## Prueba con un cliente atacante (caso P10, actividad A9)
+
+`atacar_broker.py` (raíz del proyecto) ejecuta la amenaza: un cliente anónimo, uno con clave
+incorrecta y uno con credenciales válidas de `operador` publican mediciones falsas en
+`planta/medicion`, y un `gemelo` comprometido publica en `planta/inyeccion`. Un observador suscrito
+como el destinatario real comprueba que nada llegue; dos controles verifican que el tráfico
+legítimo sí pasa.
+
+```powershell
+# Amenaza: Mosquitto sin esta configuración (o python broker_mini.py) -> los 4 ataques llegan
+mosquitto -v
+python atacar_broker.py --modo abierto
+
+# Contramedida: Mosquitto con usuarios y ACL -> los 4 ataques se bloquean
+mosquitto -c config/mosquitto/mosquitto.conf -v
+$env:MQTT_CLAVE_PLANTA = "<clave>"; $env:MQTT_CLAVE_GEMELO = "<clave>"; $env:MQTT_CLAVE_OPERADOR = "<clave>"
+python atacar_broker.py --modo seguro
+```
+
+La evidencia (`.log` con fecha y hora y `.json`) queda en `docs/evidencia/seguridad/`. Guardar
+también la consola de `mosquitto -v`, que muestra los `Denied PUBLISH`.
