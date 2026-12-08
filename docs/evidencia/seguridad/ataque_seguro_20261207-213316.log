@@ -1,0 +1,12 @@
+2026-12-07 21:32:56.438 [atacante] Prueba de seguridad P10, modo seguro, broker localhost:1883
+2026-12-07 21:32:56.439 [atacante] La medición falsa pasa la validación de plausibilidad del gemelo: SI (la validación sola no basta)
+2026-12-07 21:32:58.567 [atacante] Observador suscrito a cps/motor1/planta/medicion como gemelo
+2026-12-07 21:33:00.642 [atacante] C1: planta publica una medición legítima -> conectado (Success), publicado en cps/motor1/planta/medicion; ENTREGADO al destinatario
+2026-12-07 21:33:02.703 [atacante] A1: cliente anónimo publica una medición falsa -> conexión RECHAZADA por el broker (Not authorized)
+2026-12-07 21:33:04.761 [atacante] A2: usuario planta con clave incorrecta publica una medición falsa -> conexión RECHAZADA por el broker (Not authorized)
+2026-12-07 21:33:08.339 [atacante] A3: operador (fuera de su ACL) publica una medición falsa -> conectado (Success), publicado en cps/motor1/planta/medicion; NO llegó al destinatario
+2026-12-07 21:33:10.408 [atacante] Observador suscrito a cps/motor1/planta/inyeccion como planta
+2026-12-07 21:33:12.464 [atacante] C2: operador publica una inyección inocua (factor 1.0) -> conectado (Success), publicado en cps/motor1/planta/inyeccion; ENTREGADO al destinatario
+2026-12-07 21:33:16.040 [atacante] A4: gemelo comprometido publica una inyección de falla -> conectado (Success), publicado en cps/motor1/planta/inyeccion; NO llegó al destinatario
+2026-12-07 21:33:16.041 [atacante] Resumen: C1=llega  A1=bloqueado  A2=bloqueado  A3=bloqueado  C2=llega  A4=bloqueado
+2026-12-07 21:33:16.041 [atacante] APROBADO: el broker bloquea los 4 ataques y entrega el tráfico legítimo

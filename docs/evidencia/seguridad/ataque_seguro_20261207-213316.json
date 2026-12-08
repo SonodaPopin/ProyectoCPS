@@ -1,0 +1,68 @@
+{
+  "modo": "seguro",
+  "broker": "localhost:1883",
+  "tls": false,
+  "fecha": "2026-12-07 21:33:16.042",
+  "aprobado": true,
+  "veredicto": "APROBADO: el broker bloquea los 4 ataques y entrega el tráfico legítimo",
+  "casos": [
+    {
+      "caso": "C1",
+      "descripcion": "planta publica una medición legítima",
+      "usuario": "planta",
+      "conexion": "Success",
+      "topico": "cps/motor1/planta/medicion",
+      "entregado": true,
+      "esperado_entregado": true,
+      "cumple": true
+    },
+    {
+      "caso": "A1",
+      "descripcion": "cliente anónimo publica una medición falsa",
+      "usuario": null,
+      "conexion": "Not authorized",
+      "entregado": false,
+      "esperado_entregado": false,
+      "cumple": true
+    },
+    {
+      "caso": "A2",
+      "descripcion": "usuario planta con clave incorrecta publica una medición falsa",
+      "usuario": "planta",
+      "conexion": "Not authorized",
+      "entregado": false,
+      "esperado_entregado": false,
+      "cumple": true
+    },
+    {
+      "caso": "A3",
+      "descripcion": "operador (fuera de su ACL) publica una medición falsa",
+      "usuario": "operador",
+      "conexion": "Success",
+      "topico": "cps/motor1/planta/medicion",
+      "entregado": false,
+      "esperado_entregado": false,
+      "cumple": true
+    },
+    {
+      "caso": "C2",
+      "descripcion": "operador publica una inyección inocua (factor 1.0)",
+      "usuario": "operador",
+      "conexion": "Success",
+      "topico": "cps/motor1/planta/inyeccion",
+      "entregado": true,
+      "esperado_entregado": true,
+      "cumple": true
+    },
+    {
+      "caso": "A4",
+      "descripcion": "gemelo comprometido publica una inyección de falla",
+      "usuario": "gemelo",
+      "conexion": "Success",
+      "topico": "cps/motor1/planta/inyeccion",
+      "entregado": false,
+      "esperado_entregado": false,
+      "cumple": true
+    }
+  ]
+}
