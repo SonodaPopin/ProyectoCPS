@@ -7,6 +7,7 @@ Cada clase prueba una pieza por separado, de la más simple a la más completa:
     TestDetectores     el umbral del DI es razonable y el CUSUM ubica bien el instante de un cambio
     TestRecalibracion  el ajuste por mínimos cuadrados recupera los parámetros reales
     TestGemelo         el gemelo completo: sin falsas alarmas sin drift, detecta un cambio y tolera mensajes perdidos
+    TestRLS            la línea base RLS converge y su conversión a parámetros físicos es exacta
     TestValidacion     los mensajes falsos o mal formados se rechazan sin alterar al gemelo
     TestKPI            el cálculo de los KPI y de su cumplimiento
     TestBroker         el broker de respaldo enruta mensajes, retenidos y Last Will con un cliente MQTT real
@@ -27,8 +28,9 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import broker_mini
 from cps import config
 from cps.gemelo_core import Cusum, GemeloDigital, IndiceDiscrepancia, ajustar_parametros, validar_medicion
-from cps.modelo import a_vector, estado_estacionario, paso_rk4, simular
+from cps.modelo import a_vector, discretizar, estado_estacionario, paso_rk4, simular
 from cps.planta_sim import GestorDrift, PlantaSimulada
+from cps.rls import GemeloRLS, a_fisicos
 
 
 class TestModelo(unittest.TestCase):
@@ -132,6 +134,22 @@ class TestGemelo(unittest.TestCase):
             _, eventos = gemelo.procesar(med)
             self.assertNotIn("drift_detectado", [e["tipo"] for e in eventos])
         self.assertGreater(gemelo.mensajes_perdidos, 0)
+
+
+class TestRLS(unittest.TestCase):
+    def test_conversion_a_parametros_fisicos_es_exacta(self):
+        p = a_vector(config.PARAMS_PLANTA_INICIALES)
+        Phi, Gam = discretizar(p, config.TS)
+        np.testing.assert_allclose(a_fisicos(np.vstack([Phi.T, Gam]), config.TS), p, rtol=1e-9)
+
+    def test_converge_sin_drift(self):
+        planta = PlantaSimulada("sin_drift", 1)
+        rls = GemeloRLS(config.PARAMS_NOMINALES, config.TS, config.RLS, config.GEMELO["limites_medicion"])
+        for _ in range(int(60 / config.TS)):
+            rls.procesar(planta.paso()[0])
+        err = np.abs(rls.p / a_vector(planta.params) - 1)
+        self.assertLess(err[[0, 1, 2]].max(), 0.05)  # R, L, K; J y b quedan con sesgo (ver informe)
+        self.assertGreater(np.trace(rls.P), 0)
 
 
 class TestValidacion(unittest.TestCase):

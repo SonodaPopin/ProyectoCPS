@@ -1,0 +1,31 @@
+
+##### Metodo: rls #####
+escenario  sem  detect. absorb.  FA recal ret.med[s] err.med[%]
+sin_drift    1    0/0         0   3     3        nan        nan
+aleatorio    1    5/10        1   0     5      21.57       1.53
+aleatorio    2    5/10        1   1     6      47.77      20.14
+aleatorio    3    1/7         0   0     1      10.30       9.25
+aleatorio    4    4/9         1   0     4      19.14      23.99
+aleatorio    5    6/14        0   0     6      14.83       8.82
+aleatorio    6    5/10        0   0     5      16.35       2.95
+aleatorio    7    5/13        1   0     5      33.16       5.49
+aleatorio    8    3/15        0   0     3      26.02       7.79
+aleatorio    9    5/8         0   0     5      38.49       2.52
+aleatorio   10    3/11        0   0     3      21.08       2.82
+
+=========== AGREGADO ===========
+Horas simuladas    : 3.5
+Cambios detectados : 42/107 (+4 absorbidos en recalibraciones en curso)
+Falsas alarmas     : 4
+
+KPI                                  meta          medido    cumple
+Tasa de deteccion de cambios         >=  95.00 %       42.99    NO
+Retardo de deteccion (mediana)       <=   2.00 s       23.12    NO
+Retardo de deteccion (p90)           <=  10.00 s       40.23    NO
+Tasa de falsas alarmas               <=   1.00 1/h      1.14    NO
+Error de recalibracion (mediana)     <=   2.00 %        5.19    NO
+Error de recalibracion (p90)         <=   5.00 %       22.50    NO
+Tiempo de recuperacion (mediana)     <=  12.00 s       24.12    NO
+Latencia planta->gemelo (p99)        <=  25.00 ms       --    n/a
+Perdida de mensajes                  <=   0.10 %        --    n/a
+(KPI6 y KPI7 se miden en una corrida con MQTT: python analisis.py logs)

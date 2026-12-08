@@ -103,6 +103,23 @@ GEMELO = {
 }
 
 # --------------------------------------------------------------------------
+# Línea base: RLS con factor de olvido (cps/rls.py), para comparar con el gemelo
+# --------------------------------------------------------------------------
+RLS = {
+    "lambda": 0.995,           # factor de olvido: memoria efectiva Ts/(1-lambda) = 10 s
+    "p0": 100.0,               # covarianza inicial
+    "traza_max": 1.0,          # tope de traza(P) contra el windup (sin él P diverge con V constante)
+    "n_calib_inicial": 400,    # igual que el gemelo: 20 s antes de fijar la referencia
+    # Alarma si un parámetro se aleja más que esto de la referencia. Calibrado con
+    # calibrar_rls.py (1 h sin drift, semilla 2) al menor valor con <= 1 falsa alarma/h,
+    # la misma meta de KPI3 que cumple el gemelo: 0.10 -> 86/h, 0.20 -> 11/h, 0.30 -> 3/h, 0.40 -> 1/h.
+    "umbral_desvio": 0.40,
+    "persistencia": 20,        # ... durante 1 s seguido
+    "ventana_estable": 40,     # recalibrado cuando los parámetros varían
+    "tolerancia_estable": 0.02,  # menos de 2 % en 2 s
+}
+
+# --------------------------------------------------------------------------
 # KPIs del proyecto (Tabla 2 del informe): (descripción, unidad, meta, sentido)
 #   sentido "max": el valor medido debe ser <= meta;  "min": >= meta
 # analisis.py y experimentos.py comparan lo medido contra estas metas.

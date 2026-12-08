@@ -17,13 +17,21 @@ import time
 from cps import config
 from cps.gemelo_core import GemeloDigital, describir_evento
 from cps.planta_sim import PlantaSimulada
+from cps.rls import GemeloRLS
 from cps.registro import RegistroGemelo, RegistroPlanta
 
 
-def correr(escenario="demo", semilla=1, duracion=360.0, carpeta="logs/offline", verbose=True):
+def crear_gemelo(metodo):
+    """'gemelo': el método propuesto; 'rls': la línea base (cps/rls.py)."""
+    if metodo == "rls":
+        return GemeloRLS(config.PARAMS_NOMINALES, config.TS, config.RLS, config.GEMELO["limites_medicion"])
+    return GemeloDigital(config.PARAMS_NOMINALES, config.TS, config.GEMELO)
+
+
+def correr(escenario="demo", semilla=1, duracion=360.0, carpeta="logs/offline", verbose=True, metodo="gemelo"):
     """Simula `duracion` segundos y deja los registros en `carpeta`, con el mismo formato que una corrida MQTT."""
     planta = PlantaSimulada(escenario, semilla)
-    gemelo = GemeloDigital(config.PARAMS_NOMINALES, config.TS, config.GEMELO)
+    gemelo = crear_gemelo(metodo)
     reg_p, reg_g = RegistroPlanta(carpeta), RegistroGemelo(carpeta)
 
     n = int(round(duracion / config.TS))
@@ -42,7 +50,8 @@ def correr(escenario="demo", semilla=1, duracion=360.0, carpeta="logs/offline", 
         for ev in eventos:
             reg_g.eventos.escribir(ev)
             if verbose:
-                print(f"[GEMELO] {describir_evento(ev)}")
+                texto = describir_evento(ev) if metodo == "gemelo" else f"t={ev['t']:7.2f}s  {ev['tipo']}  {ev.get('params', '')}"
+                print(f"[{metodo.upper()}] {texto}")
     reg_p.cerrar()
     reg_g.cerrar()
     if verbose:
@@ -56,10 +65,11 @@ if __name__ == "__main__":
     ap.add_argument("--semilla", type=int, default=1)
     ap.add_argument("--duracion", type=float, default=360.0, help="segundos simulados")
     ap.add_argument("--logdir", default="logs/offline")
+    ap.add_argument("--metodo", default="gemelo", choices=["gemelo", "rls"], help="rls: linea base de comparacion")
     ap.add_argument("--sin-analisis", action="store_true", help="no generar métricas ni figuras")
     args = ap.parse_args()
 
-    carpeta = correr(args.escenario, args.semilla, args.duracion, args.logdir)
+    carpeta = correr(args.escenario, args.semilla, args.duracion, args.logdir, metodo=args.metodo)
     if not args.sin_analisis:
         import analisis
         analisis.analizar(carpeta)

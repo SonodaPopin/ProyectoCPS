@@ -1,0 +1,23 @@
+{
+  "metodo": "rls",
+  "totales": {
+    "cambios": 107,
+    "detectados": 42,
+    "absorbidos": 4,
+    "fa": 4,
+    "horas": 3.499847222222223
+  },
+  "kpi": {
+    "KPI1_tasa_deteccion": 42.99065420560748,
+    "KPI2_retardo_mediana": 23.124999999999986,
+    "KPI2_retardo_p90": 40.229999999999976,
+    "KPI3_falsas_alarmas": 1.1429070316561434,
+    "KPI4_error_mediana": 5.188339717320417,
+    "KPI4_error_p90": 22.50123254885178,
+    "KPI5_recuperacion_mediana": 24.125,
+    "KPI6_latencia_p99": null,
+    "KPI7_perdida": null
+  },
+  "semillas": 10,
+  "duracion_s": 900.0
+}
