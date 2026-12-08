@@ -196,6 +196,10 @@ python analisis.py logs
 ```bash
 python simulacion_offline.py --escenario demo --duracion 360   # ~3 s, deja figuras en logs/offline/figuras
 python experimentos.py --semillas 10                           # evaluación Monte Carlo
+python experimentos.py --metodo ambos                          # gemelo vs. línea base RLS, mismos escenarios
+python calibrar_rls.py                                         # umbral de RLS para <= 1 falsa alarma/h
+python validar_modelo.py                                       # identificación + validación con otra semilla (RMSE)
+python atacar_broker.py --modo seguro                          # cliente atacante contra el broker (ver config/mosquitto)
 python -m unittest -v                                          # pruebas
 ```
 
