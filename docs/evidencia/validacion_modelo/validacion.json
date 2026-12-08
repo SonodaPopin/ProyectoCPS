@@ -1,0 +1,78 @@
+{
+  "semilla_identificacion": 1,
+  "ventana_identificacion_s": [
+    0.0,
+    19.95
+  ],
+  "semilla_validacion": 2,
+  "duracion_validacion_s": 120.0,
+  "params_identificados": {
+    "R": 1.0838937750505717,
+    "L": 0.21020890492121883,
+    "K": 0.48047510472551314,
+    "J": 0.05601821734388042,
+    "b": 0.045747601236890804
+  },
+  "params_reales": {
+    "R": 1.08,
+    "L": 0.21,
+    "K": 0.48,
+    "J": 0.056,
+    "b": 0.046
+  },
+  "error_params_pct": {
+    "R": 0.36053472690478205,
+    "L": 0.09947853391372163,
+    "K": 0.0989801511485755,
+    "J": 0.032530971215027904,
+    "b": -0.5486929632808613
+  },
+  "sigma_estimado": {
+    "i": 0.048100639723881074,
+    "w": 0.09984578247924428
+  },
+  "metricas": {
+    "identificado": {
+      "i": {
+        "rmse": 0.05128724358039676,
+        "rmse_sobre_sigma": 1.066248679327514,
+        "rmse_vs_estado_real": 0.008093328872930117,
+        "ajuste_nrmse_pct": 95.39270647860911
+      },
+      "w": {
+        "rmse": 0.09921513667294603,
+        "rmse_sobre_sigma": 0.9936838012519021,
+        "rmse_vs_estado_real": 0.011780897353875509,
+        "ajuste_nrmse_pct": 98.27070375544929
+      }
+    },
+    "placa (sin identificar)": {
+      "i": {
+        "rmse": 0.15427510290298382,
+        "rmse_sobre_sigma": 3.207339939522449,
+        "rmse_vs_estado_real": 0.14353990300024277,
+        "ajuste_nrmse_pct": 86.14098492147254
+      },
+      "w": {
+        "rmse": 0.5454412621451997,
+        "rmse_sobre_sigma": 5.462837273658352,
+        "rmse_vs_estado_real": 0.537347946210357,
+        "ajuste_nrmse_pct": 90.49308847540107
+      }
+    },
+    "identificado, tras J x1.6": {
+      "i": {
+        "rmse": 0.3543445356556112,
+        "rmse_sobre_sigma": 7.36673228650815,
+        "rmse_vs_estado_real": 0.34636303388152107,
+        "ajuste_nrmse_pct": 72.5065373658114
+      },
+      "w": {
+        "rmse": 0.8615276958996124,
+        "rmse_sobre_sigma": 8.628583746926966,
+        "rmse_vs_estado_real": 0.8615794230037327,
+        "ajuste_nrmse_pct": 84.35686529297445
+      }
+    }
+  }
+}
