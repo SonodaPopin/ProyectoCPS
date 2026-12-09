@@ -200,6 +200,18 @@ class TestKPI(unittest.TestCase):
         self.assertTrue(cumple["KPI1_tasa_deteccion"])
         self.assertIsNone(cumple["KPI7_perdida"])
 
+    def test_kpi6_usa_rtt_aunque_los_relojes_difieran(self):
+        import analisis
+        k = np.arange(100.0)
+        P = {"k": k, "rtt_ms": np.full(100, 3.0)}
+        # Reloj del gemelo 400 ms atrasado respecto del de la planta: latencias negativas sin sentido
+        G = {"k": k, "ts_planta": 1.8e9 + 0.05 * k, "lat_red_ms": np.full(100, -400.0),
+             "lat_total_ms": np.full(100, -399.0)}
+        q = analisis.calcular_qos(P, G)
+        v = analisis.valores_kpi([], horas=1.0, n_falsas=0, qos=q)
+        self.assertEqual(v["KPI6_latencia_p99"], 3.0)
+        self.assertEqual(v["KPI7_perdida"], 0.0)
+
 
 class TestBroker(unittest.TestCase):
     def test_comodines(self):

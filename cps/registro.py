@@ -82,17 +82,20 @@ class RegistroJSONL:
 
 
 class RegistroPlanta:
-    """Registros de la planta: planta.csv y planta_eventos.jsonl.
+    """Registros de la planta: planta.csv, planta_eventos.jsonl y planta_rtt.csv.
 
     planta.csv guarda, por muestra, lo medido (con ruido), el estado real (sin
     ruido) y los parámetros reales vigentes. planta_eventos.jsonl guarda cada
     cambio de parámetros. Ninguno de los dos llega al gemelo; sirven para
     evaluarlo después (por ejemplo, para calcular el retardo de detección).
+    planta_rtt.csv guarda el tiempo de ida y vuelta planta -> gemelo -> planta
+    de cada muestra, medido con un solo reloj (válido con planta y gemelo en PCs distintos).
     """
 
     def __init__(self, carpeta):
         self.csv = RegistroCSV(os.path.join(carpeta, "planta.csv"), COLUMNAS_PLANTA)
         self.eventos = RegistroJSONL(os.path.join(carpeta, "planta_eventos.jsonl"))
+        self.rtt = RegistroCSV(os.path.join(carpeta, "planta_rtt.csv"), ["k", "rtt_ms"])
 
     def muestra(self, med, x_real, params):
         self.csv.escribir({"k": med["k"], "t": med["t"], "ts": med.get("ts", ""), "u": med["u"], "i_med": med["i"],
@@ -101,6 +104,7 @@ class RegistroPlanta:
     def cerrar(self):
         self.csv.cerrar()
         self.eventos.cerrar()
+        self.rtt.cerrar()
 
 
 class RegistroGemelo:

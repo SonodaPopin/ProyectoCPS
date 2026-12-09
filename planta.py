@@ -37,15 +37,27 @@ def main():
     # en esta cola y el ciclo principal las aplica, para no tocar la planta
     # desde dos hilos a la vez
     inyecciones = queue.Queue()
+    # El estado del gemelo vuelve con el ts de la muestra: la planta mide el tiempo
+    # de ida y vuelta (RTT) con su propio reloj, sin depender de sincronizar dos PCs
+    ecos = queue.Queue()
 
     def on_message(client, userdata, msg):
+        t_rx = time.time()
+        if msg.topic == top["gemelo_estado"]:
+            try:
+                e = json.loads(msg.payload)
+                ecos.put((e["k"], 1000 * (t_rx - e["ts_planta"])))
+            except (ValueError, KeyError, TypeError):
+                pass  # estado sin ts_planta: no hay RTT que medir
+            return
         try:
             inyecciones.put(json.loads(msg.payload))
         except json.JSONDecodeError:
             log("planta", f"inyección ignorada (JSON inválido): {msg.payload!r}")
 
     cliente = conectar("planta", args, on_message,
-                       suscripciones=[(top["inyeccion"], 1)], topico_conexion=top["planta_conexion"])
+                       suscripciones=[(top["inyeccion"], 1), (top["gemelo_estado"], 0)],
+                       topico_conexion=top["planta_conexion"])
     planta = PlantaSimulada(args.escenario, args.semilla)
     registro = RegistroPlanta(args.logdir)
     log("planta", f"escenario '{args.escenario}' con {len(planta.eventos_escenario)} cambios programados "
@@ -65,6 +77,9 @@ def main():
                     planta.inyectar(ev)
                 else:
                     log("planta", f"inyección ignorada (formato inválido): {ev}")
+            while not ecos.empty():
+                k, rtt = ecos.get()
+                registro.rtt.escribir({"k": k, "rtt_ms": rtt})
 
             # 2. Simular un periodo y publicar la medición. QoS 0 porque una
             #    muestra vale solo 50 ms: si se pierde, retransmitirla no sirve

@@ -66,6 +66,9 @@ def cargar(carpeta):
     G = leer_csv(os.path.join(carpeta, "gemelo.csv"))
     cambios = sorted(leer_jsonl(os.path.join(carpeta, "planta_eventos.jsonl")), key=lambda c: c["t_inicio"])
     eventos = leer_jsonl(os.path.join(carpeta, "gemelo_eventos.jsonl"))
+    ruta_rtt = os.path.join(carpeta, "planta_rtt.csv")
+    if os.path.exists(ruta_rtt):
+        P["rtt_ms"] = leer_csv(ruta_rtt)["rtt_ms"]  # otro largo que las columnas de planta.csv
     return P, G, cambios, eventos
 
 
@@ -183,6 +186,9 @@ def calcular_qos(P, G):
     procesadas = int(len(np.unique(G["k"])))
     return {"latencia_red_ms": percentiles(G["lat_red_ms"]),
             "latencia_total_ms": percentiles(G["lat_total_ms"]),
+            # Ida y vuelta medida con el reloj de la planta: cota superior de la
+            # latencia total que no depende de que los relojes de dos PCs coincidan
+            "rtt_ms": percentiles(P.get("rtt_ms", [])),
             "muestras_publicadas": esperadas, "muestras_procesadas": procesadas,
             "perdida_pct": 100.0 * (esperadas - procesadas) / esperadas if esperadas else 0.0,
             "inicio": fecha_hora(np.nanmin(G["ts_planta"])), "fin": fecha_hora(np.nanmax(G["ts_planta"]))}
@@ -209,7 +215,9 @@ def valores_kpi(por_cambio, horas, n_falsas, qos=None):
         "KPI4_error_mediana": pct(errores, 50),
         "KPI4_error_p90": pct(errores, 90),
         "KPI5_recuperacion_mediana": pct(recuperacion, 50),
-        "KPI6_latencia_p99": qos["latencia_total_ms"]["p99"] if qos and qos["latencia_total_ms"] else None,
+        # Con RTT registrado se usa ese (conservador y válido entre PCs); si no, la latencia total
+        "KPI6_latencia_p99": (qos["rtt_ms"]["p99"] if qos and qos.get("rtt_ms")
+                              else qos["latencia_total_ms"]["p99"] if qos and qos["latencia_total_ms"] else None),
         "KPI7_perdida": qos["perdida_pct"] if qos else None,
     }
     return v
@@ -263,7 +271,7 @@ def imprimir(m):
         print(f"\nCorrida MQTT del {q['inicio']} al {q['fin']}")
         print(f"Muestras publicadas / procesadas: {q['muestras_publicadas']} / {q['muestras_procesadas']}  "
               f"(perdida {q['perdida_pct']:.3f} %, rechazadas {r['mensajes_rechazados']})")
-        for nombre, clave in (("red  ", "latencia_red_ms"), ("total", "latencia_total_ms")):
+        for nombre, clave in (("red  ", "latencia_red_ms"), ("total", "latencia_total_ms"), ("RTT  ", "rtt_ms")):
             L = q[clave]
             if L:
                 print(f"Latencia {nombre} [ms]: p50 {L['p50']:.2f}  p95 {L['p95']:.2f}  p99 {L['p99']:.2f}  "

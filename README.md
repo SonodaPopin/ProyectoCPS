@@ -175,9 +175,10 @@ python inyectar_falla.py R 1.4 --rampa 30
 mosquitto_pub -t cps/motor1/planta/inyeccion -m "{\"param\":\"b\",\"factor\":2}"
 ```
 
-Planta y gemelo pueden correr en **PCs distintos**: broker con `--host 0.0.0.0` (o Mosquitto con
-`listener 1883` y `allow_anonymous true`) y los demás procesos con `--host <ip-del-broker>`. Para que
-la latencia medida sea válida, ambos PCs deben tener el reloj sincronizado (NTP).
+Planta y gemelo pueden correr en **PCs distintos**: Mosquitto con
+`config/mosquitto/mosquitto_2pc.conf` y los demás procesos con `--host <ip-del-broker>`; paso a paso en
+[docs/prueba_2pc.md](docs/prueba_2pc.md). La planta mide el tiempo de ida y vuelta (`planta_rtt.csv`)
+con su propio reloj, así que KPI6 no depende de sincronizar los relojes de los dos PCs.
 
 **Broker seguro** (autenticación, ACL de mínimo privilegio y TLS): ver
 [config/mosquitto/README.md](config/mosquitto/README.md). Los clientes aceptan `--usuario`, `--clave` y
