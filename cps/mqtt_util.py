@@ -16,6 +16,7 @@ Se usa la biblioteca paho-mqtt (versión 2.x). Conceptos que aparecen aquí:
 import argparse
 import json
 import os
+import socket
 import sys
 import uuid
 
@@ -73,6 +74,10 @@ def conectar(nombre, args, on_message=None, suscripciones=(), topico_conexion=No
     # hay dos instancias del mismo proceso
     cliente = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2,
                           client_id=f"{nombre}-{uuid.uuid4().hex[:6]}")
+    # Mensajes chicos cada 50 ms: con el algoritmo de Nagle (activo por defecto en
+    # TCP), entre dos PCs esperan el ACK del anterior y llegan en ráfagas de cientos de ms
+    cliente.on_socket_open = lambda client, userdata, sock: sock.setsockopt(
+        socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
     if args.usuario:
         cliente.username_pw_set(args.usuario, args.clave)
     if args.tls_ca:

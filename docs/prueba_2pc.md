@@ -155,3 +155,4 @@ La evidencia queda en `docs/evidencia/seguridad/` del PC2; copiarla también.
 | `conexión rechazada por el broker: Not authorized` o `Bad user name or password` | Usuario o clave incorrectos | Volver a escribir la clave con `Read-Host` |
 | `planta_rtt.csv` vacío | Gemelo detenido, o Mosquitto iniciado con una ACL anterior a este commit | Iniciar el gemelo antes que la planta; `git pull` y reiniciar Mosquitto |
 | El dashboard muestra latencias negativas o de cientos de ms | Relojes de los PCs distintos | Normal entre dos PCs; KPI6 sale del RTT |
+| RTT con mediana de pocos ms pero p99 de cientos, en ráfagas (cada muestra 50 ms menos que la anterior) | Algoritmo de Nagle de TCP: los mensajes esperan el ACK del anterior | Ya desactivado (`TCP_NODELAY` en los clientes y `set_tcp_nodelay true` en Mosquitto); si sigue, conectar el PC2 al cargador y quitar el ahorro de energía del Wi-Fi |
