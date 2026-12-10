@@ -1,0 +1,133 @@
+{
+  "resumen": {
+    "duracion_s": 596.7,
+    "cambios_reales": 4,
+    "cambios_detectados": 4,
+    "cambios_absorbidos": 0,
+    "detecciones_totales": 10,
+    "recalibraciones": 10,
+    "falsas_alarmas": 0,
+    "falsas_alarmas_por_hora": 0.0,
+    "retardo_medio_s": 2.8499999999999943,
+    "retardo_max_s": 6.550000000000011,
+    "fraccion_tiempo_monitoreo": 0.8361694424330196,
+    "error_final_pct": {
+      "R": 0.5473038770482885,
+      "L": 1.415179117709453,
+      "K": 0.41636649068634846,
+      "J": 0.5348512845060771,
+      "b": 0.21459782870987265
+    },
+    "mensajes_perdidos": 0,
+    "mensajes_rechazados": 0
+  },
+  "por_cambio": [
+    {
+      "t_inicio": 280.3,
+      "param": "J",
+      "factor": 1.5,
+      "tipo": "escalon",
+      "desc": "Se acopla una carga",
+      "detectado": true,
+      "absorbido": false,
+      "n_recalibraciones": 1,
+      "retardo_deteccion_s": 0.3499999999999659,
+      "error_instante_estimado_s": -5.684341886080802e-14,
+      "disparado_por": "CUSUM",
+      "tiempo_hasta_recalibrar_s": 7.949999999999989,
+      "error_param_cambiado_pct": 0.3539184911900861,
+      "error_max_pct": 1.0165458682105721
+    },
+    {
+      "t_inicio": 305.5,
+      "param": "R",
+      "factor": 1.4,
+      "tipo": "rampa",
+      "desc": "Calentamiento",
+      "detectado": true,
+      "absorbido": false,
+      "n_recalibraciones": 4,
+      "retardo_deteccion_s": 4.300000000000011,
+      "error_instante_estimado_s": 3.25,
+      "disparado_por": "DI",
+      "tiempo_hasta_recalibrar_s": 11.199999999999989,
+      "error_param_cambiado_pct": 0.16781185861605152,
+      "error_max_pct": 0.5699245002664055
+    },
+    {
+      "t_inicio": 425.3,
+      "param": "J",
+      "factor": 1.5,
+      "tipo": "escalon",
+      "desc": "Se acopla una carga",
+      "detectado": true,
+      "absorbido": false,
+      "n_recalibraciones": 1,
+      "retardo_deteccion_s": 0.19999999999998863,
+      "error_instante_estimado_s": 0.0999999999999659,
+      "disparado_por": "CUSUM",
+      "tiempo_hasta_recalibrar_s": 8.050000000000011,
+      "error_param_cambiado_pct": 0.0018221036066412566,
+      "error_max_pct": 0.42460110711985966
+    },
+    {
+      "t_inicio": 446.55,
+      "param": "R",
+      "factor": 1.4,
+      "tipo": "rampa",
+      "desc": "Calentamiento",
+      "detectado": true,
+      "absorbido": false,
+      "n_recalibraciones": 4,
+      "retardo_deteccion_s": 6.550000000000011,
+      "error_instante_estimado_s": 5.350000000000023,
+      "disparado_por": "DI",
+      "tiempo_hasta_recalibrar_s": 13.300000000000011,
+      "error_param_cambiado_pct": 0.5473038770482885,
+      "error_max_pct": 1.415179117709453
+    }
+  ],
+  "qos": {
+    "latencia_red_ms": {
+      "n": 11048,
+      "p50": 2656.251072883606,
+      "p95": 2700.5019068717957,
+      "p99": 2925.3282976150526,
+      "max": 3782.2329998016357,
+      "media": 2665.873166079283
+    },
+    "latencia_total_ms": {
+      "n": 11048,
+      "p50": 2656.416654586792,
+      "p95": 2700.7490396499634,
+      "p99": 2925.4596781730665,
+      "max": 3782.4389934539795,
+      "media": 2666.0811447259916
+    },
+    "rtt_ms": {
+      "n": 11047,
+      "p50": 7.098674774169922,
+      "p95": 142.45595932006762,
+      "p99": 307.5289535522459,
+      "max": 1134.0267658233643,
+      "media": 24.916829896251617
+    },
+    "muestras_publicadas": 11048,
+    "muestras_procesadas": 11048,
+    "perdida_pct": 0.0,
+    "inicio": "2026-12-10 01:12:55.229",
+    "fin": "2026-12-10 01:22:07.581"
+  },
+  "falsas_alarmas_t": [],
+  "kpi": {
+    "KPI1_tasa_deteccion": 100.0,
+    "KPI2_retardo_mediana": 2.3249999999999886,
+    "KPI2_retardo_p90": 5.8750000000000115,
+    "KPI3_falsas_alarmas": 0.0,
+    "KPI4_error_mediana": 0.2608651749030688,
+    "KPI4_error_p90": 0.48928826129082786,
+    "KPI5_recuperacion_mediana": 9.625,
+    "KPI6_latencia_p99": 307.5289535522459,
+    "KPI7_perdida": 0.0
+  }
+}

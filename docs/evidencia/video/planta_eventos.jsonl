@@ -1,0 +1,4 @@
+{"param": "J", "factor": 1.5, "desc": "Se acopla una carga", "t_inicio": 280.3, "t_fin": 280.3, "valor_inicial": 0.056, "valor_final": 0.084, "tipo": "escalon"}
+{"param": "R", "factor": 1.4, "desc": "Calentamiento", "t_inicio": 305.5, "t_fin": 335.5, "valor_inicial": 1.08, "valor_final": 1.512, "tipo": "rampa"}
+{"param": "J", "factor": 1.5, "desc": "Se acopla una carga", "t_inicio": 425.3, "t_fin": 425.3, "valor_inicial": 0.084, "valor_final": 0.126, "tipo": "escalon"}
+{"param": "R", "factor": 1.4, "desc": "Calentamiento", "t_inicio": 446.55, "t_fin": 476.55, "valor_inicial": 1.512, "valor_final": 2.1168, "tipo": "rampa"}

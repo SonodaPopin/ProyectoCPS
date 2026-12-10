@@ -1,0 +1,35 @@
+
+================ RESUMEN ================
+Duracion simulada        : 597 s
+Cambios reales detectados: 4/4
+Detecciones / recalib.   : 10 / 10
+Falsas alarmas           : 0 (0.0 por hora)
+Retardo de deteccion     : medio 2.85 s, max 6.55 s
+Tiempo en MONITOREO      : 83.6 %
+Error final parametros   : R=0.5%  L=1.4%  K=0.4%  J=0.5%  b=0.2%
+
+  t[s]   cambio        tipo     retardo  t_cambio_est  recal  err.param
+  280.3  J x1.5     escalon    0.35s    -0.00s       1     0.4%
+  305.5  R x1.4     rampa      4.30s    +3.25s       4     0.2%
+  425.3  J x1.5     escalon    0.20s    +0.10s       1     0.0%
+  446.6  R x1.4     rampa      6.55s    +5.35s       4     0.5%
+
+Corrida MQTT del 2026-12-10 01:12:55.229 al 2026-12-10 01:22:07.581
+Muestras publicadas / procesadas: 11048 / 11048  (perdida 0.000 %, rechazadas 0)
+Latencia red   [ms]: p50 2656.25  p95 2700.50  p99 2925.33  max 3782.23  (n=11048)
+Latencia total [ms]: p50 2656.42  p95 2700.75  p99 2925.46  max 3782.44  (n=11048)
+Latencia RTT   [ms]: p50 7.10  p95 142.46  p99 307.53  max 1134.03  (n=11047)
+
+KPI                                  meta          medido    cumple
+Tasa de deteccion de cambios         >=  95.00 %      100.00    SI
+Retardo de deteccion (mediana)       <=   2.00 s        2.32    NO
+Retardo de deteccion (p90)           <=  10.00 s        5.88    SI
+Tasa de falsas alarmas               <=   1.00 1/h      0.00    SI
+Error de recalibracion (mediana)     <=   2.00 %        0.26    SI
+Error de recalibracion (p90)         <=   5.00 %        0.49    SI
+Tiempo de recuperacion (mediana)     <=  12.00 s        9.62    SI
+Latencia planta->gemelo (p99)        <=  25.00 ms     307.53    NO
+Perdida de mensajes                  <=   0.10 %        0.00    SI
+=========================================
+
+Figuras en D:\Joako\Desktop\ArchivosDeLaU\CPS\ProyectoCPS\logs\video\figuras
