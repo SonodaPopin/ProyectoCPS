@@ -68,7 +68,8 @@ def cargar(carpeta):
     eventos = leer_jsonl(os.path.join(carpeta, "gemelo_eventos.jsonl"))
     ruta_rtt = os.path.join(carpeta, "planta_rtt.csv")
     if os.path.exists(ruta_rtt):
-        P["rtt_ms"] = leer_csv(ruta_rtt)["rtt_ms"]  # otro largo que las columnas de planta.csv
+        R = leer_csv(ruta_rtt)  # otro largo que las columnas de planta.csv
+        P["rtt_ms"], P["rtt_k"] = R["rtt_ms"], R["k"]
     return P, G, cambios, eventos
 
 
@@ -404,21 +405,28 @@ def graficar(P, G, cambios, eventos, carpeta_fig):
         fig.savefig(os.path.join(carpeta_fig, "detalle_primer_cambio.png"), dpi=130)
         plt.close(fig)
 
-    # 5) Latencia (sólo corridas con MQTT)
-    if "lat_total_ms" in G and np.isfinite(G["lat_total_ms"]).any():
-        fig, ax = plt.subplots(1, 2, figsize=(11, 3.6), gridspec_kw={"width_ratios": [2, 1]})
+    # 5) Latencia (sólo corridas con MQTT). Con planta_rtt.csv se grafica el RTT, igual que KPI6:
+    # la latencia de ida depende de los relojes de cada PC y entre dos PCs no sirve
+    if len(P.get("rtt_ms", [])):
+        series = [(P["rtt_k"] * config.TS, P["rtt_ms"], "#1f77b4", "RTT (planta -> gemelo -> planta)")]
+    elif "lat_total_ms" in G and np.isfinite(G["lat_total_ms"]).any():
         ok = np.isfinite(G["lat_total_ms"])
-        ax[0].plot(G["t"][ok], G["lat_red_ms"][ok], color="#1f77b4", lw=0.6, label="red (planta -> gemelo)")
-        ax[0].plot(G["t"][ok], G["lat_total_ms"][ok], color="#ff7f0e", lw=0.6, alpha=0.8,
-                   label="total (incluye cola y computo)")
+        series = [(G["t"][ok], G["lat_red_ms"][ok], "#1f77b4", "red (planta -> gemelo)"),
+                  (G["t"][ok], G["lat_total_ms"][ok], "#ff7f0e", "total (incluye cola y computo)")]
+    else:
+        series = []
+    if series:
+        fig, ax = plt.subplots(1, 2, figsize=(11, 3.6), gridspec_kw={"width_ratios": [2, 1]})
+        for t, y, color, nombre in series:
+            ax[0].plot(t, y, color=color, lw=0.6, alpha=0.8, label=nombre)
         ax[0].axhline(config.METAS_KPI["KPI6_latencia_p99"][2], color="#d62728", ls="--", lw=1, label="meta p99")
         ax[0].set_xlabel("t [s]")
         ax[0].set_ylabel("latencia [ms]")
         ax[0].legend(loc="upper right", fontsize=8)
         _marcar_eventos(ax[0], [], eventos)
-        bins = np.linspace(0, max(5.0, np.nanpercentile(G["lat_total_ms"], 99.9)), 60)
-        ax[1].hist(G["lat_red_ms"][ok], bins=bins, color="#1f77b4", alpha=0.7, label="red")
-        ax[1].hist(G["lat_total_ms"][ok], bins=bins, color="#ff7f0e", alpha=0.5, label="total")
+        bins = np.linspace(0, max(5.0, max(np.nanpercentile(y, 99.9) for _, y, _, _ in series)), 60)
+        for _, y, color, nombre in series:
+            ax[1].hist(y, bins=bins, color=color, alpha=0.6, label=nombre.split(" ")[0])
         ax[1].set_yscale("log")
         ax[1].set_xlabel("latencia [ms]")
         ax[1].set_ylabel("muestras")

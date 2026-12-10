@@ -1,0 +1,315 @@
+2026-12-09 20:58:19: mosquitto version 2.1.4 starting
+2026-12-09 20:58:19: Config loaded from config/mosquitto/mosquitto_2pc.conf.
+2026-12-09 20:58:19: Bridge support available.
+2026-12-09 20:58:19: Persistence support available.
+2026-12-09 20:58:19: TLS support available.
+2026-12-09 20:58:19: TLS-PSK support available.
+2026-12-09 20:58:19: Websockets support available.
+2026-12-09 20:58:19: Plugin builtin-security has registered to receive 'basic-auth' events.
+2026-12-09 20:58:19: Plugin builtin-security has registered to receive 'acl-check' events.
+2026-12-09 20:58:19: Opening ipv6 listen socket on port 1883.
+2026-12-09 20:58:19: Opening ipv4 listen socket on port 1883.
+2026-12-09 20:58:19: mosquitto version 2.1.4 running
+2026-12-09 21:00:49: New connection from 192.168.1.85:65282 on port 1883.
+2026-12-09 21:00:49: Client 192.168.1.85 [192.168.1.85:65282] disconnected: connection closed by client.
+2026-12-09 21:01:29: New connection from 192.168.1.85:63761 on port 1883.
+2026-12-09 21:01:29: Client 192.168.1.85 [192.168.1.85:63761] disconnected: connection closed by client.
+2026-12-09 21:02:28: New connection from ::1:54489 on port 1883.
+2026-12-09 21:02:28: New client connected from ::1:54489 as gemelo-61073b (p4, c1, k10, u'gemelo').
+2026-12-09 21:02:28: gemelo-61073b 0 cps/motor1/planta/medicion
+2026-12-09 21:02:28: gemelo-61073b 1 cps/motor1/planta/conexion
+2026-12-09 21:02:48: New connection from ::1:56876 on port 1883.
+2026-12-09 21:02:48: New client connected from ::1:56876 as dashboard-d8d0ce (p4, c1, k10, u'operador').
+2026-12-09 21:02:48: dashboard-d8d0ce 1 cps/motor1/planta/medicion
+2026-12-09 21:02:48: dashboard-d8d0ce 1 cps/motor1/gemelo/estado
+2026-12-09 21:02:48: dashboard-d8d0ce 1 cps/motor1/planta/verdad
+2026-12-09 21:02:48: dashboard-d8d0ce 1 cps/motor1/gemelo/parametros
+2026-12-09 21:02:48: dashboard-d8d0ce 1 cps/motor1/gemelo/eventos
+2026-12-09 21:02:48: dashboard-d8d0ce 1 cps/motor1/planta/conexion
+2026-12-09 21:02:48: dashboard-d8d0ce 1 cps/motor1/gemelo/conexion
+2026-12-09 21:03:51: New connection from 192.168.1.85:63799 on port 1883.
+2026-12-09 21:03:51: New client connected from 192.168.1.85:63799 as planta-1130b1 (p4, c1, k10, u'planta').
+2026-12-09 21:03:51: planta-1130b1 1 cps/motor1/planta/inyeccion
+2026-12-09 21:03:51: planta-1130b1 0 cps/motor1/gemelo/estado
+2026-12-09 21:04:57: New connection from 192.168.1.85:63816 on port 1883.
+2026-12-09 21:04:57: Client 192.168.1.85 [192.168.1.85:63816] disconnected: connection closed by client.
+2026-12-09 21:04:57: New connection from 192.168.1.85:63817 on port 1883.
+2026-12-09 21:04:57: Client 192.168.1.85 [192.168.1.85:63817] disconnected: connection closed by client.
+2026-12-09 21:04:58: New connection from 192.168.1.85:63818 on port 1883.
+2026-12-09 21:04:58: Client 192.168.1.85 [192.168.1.85:63818] disconnected: connection closed by client.
+2026-12-09 21:04:58: New connection from 192.168.1.85:63819 on port 1883.
+2026-12-09 21:04:58: Client 192.168.1.85 [192.168.1.85:63819] disconnected: connection closed by client.
+2026-12-09 21:04:58: New connection from 192.168.1.85:63820 on port 1883.
+2026-12-09 21:04:58: Client 192.168.1.85 [192.168.1.85:63820] disconnected: connection closed by client.
+2026-12-09 21:04:58: New connection from 192.168.1.85:63821 on port 1883.
+2026-12-09 21:04:58: Client 192.168.1.85 [192.168.1.85:63821] disconnected: connection closed by client.
+2026-12-09 21:04:58: New connection from 192.168.1.85:63822 on port 1883.
+2026-12-09 21:04:58: Client 192.168.1.85 [192.168.1.85:63822] disconnected: connection closed by client.
+2026-12-09 21:04:58: New connection from 192.168.1.85:63823 on port 1883.
+2026-12-09 21:04:58: Client 192.168.1.85 [192.168.1.85:63823] disconnected: connection closed by client.
+2026-12-09 21:04:58: New connection from 192.168.1.85:63824 on port 1883.
+2026-12-09 21:04:58: Client 192.168.1.85 [192.168.1.85:63824] disconnected: connection closed by client.
+2026-12-09 21:04:58: New connection from 192.168.1.85:63826 on port 1883.
+2026-12-09 21:04:58: Client 192.168.1.85 [192.168.1.85:63826] disconnected: connection closed by client.
+2026-12-09 21:04:58: New connection from 192.168.1.85:63827 on port 1883.
+2026-12-09 21:04:58: Client 192.168.1.85 [192.168.1.85:63827] disconnected: connection closed by client.
+2026-12-09 21:04:59: New connection from 192.168.1.85:63828 on port 1883.
+2026-12-09 21:04:59: Client 192.168.1.85 [192.168.1.85:63828] disconnected: connection closed by client.
+2026-12-09 21:04:59: New connection from 192.168.1.85:63829 on port 1883.
+2026-12-09 21:04:59: Client 192.168.1.85 [192.168.1.85:63829] disconnected: connection closed by client.
+2026-12-09 21:05:00: New connection from 192.168.1.85:63830 on port 1883.
+2026-12-09 21:05:00: Client 192.168.1.85 [192.168.1.85:63830] disconnected: connection closed by client.
+2026-12-09 21:05:00: New connection from 192.168.1.85:63831 on port 1883.
+2026-12-09 21:05:00: Client 192.168.1.85 [192.168.1.85:63831] disconnected: connection closed by client.
+2026-12-09 21:05:00: New connection from 192.168.1.85:63832 on port 1883.
+2026-12-09 21:05:00: Client 192.168.1.85 [192.168.1.85:63832] disconnected: connection closed by client.
+2026-12-09 21:05:00: New connection from 192.168.1.85:63833 on port 1883.
+2026-12-09 21:05:00: Client 192.168.1.85 [192.168.1.85:63833] disconnected: connection closed by client.
+2026-12-09 21:05:01: New connection from 192.168.1.85:63834 on port 1883.
+2026-12-09 21:05:01: Client 192.168.1.85 [192.168.1.85:63834] disconnected: connection closed by client.
+2026-12-09 21:05:01: New connection from 192.168.1.85:63835 on port 1883.
+2026-12-09 21:05:01: Client 192.168.1.85 [192.168.1.85:63835] disconnected: connection closed by client.
+2026-12-09 21:05:01: New connection from 192.168.1.85:63836 on port 1883.
+2026-12-09 21:05:01: Client 192.168.1.85 [192.168.1.85:63836] disconnected: connection closed by client.
+2026-12-09 21:05:01: New connection from 192.168.1.85:63837 on port 1883.
+2026-12-09 21:05:01: Client 192.168.1.85 [192.168.1.85:63837] disconnected: connection closed by client.
+2026-12-09 21:05:02: New connection from 192.168.1.85:63838 on port 1883.
+2026-12-09 21:05:02: Client 192.168.1.85 [192.168.1.85:63838] disconnected: connection closed by client.
+2026-12-09 21:05:02: New connection from 192.168.1.85:63839 on port 1883.
+2026-12-09 21:05:02: Client 192.168.1.85 [192.168.1.85:63839] disconnected: connection closed by client.
+2026-12-09 21:05:02: New connection from 192.168.1.85:63840 on port 1883.
+2026-12-09 21:05:02: Client 192.168.1.85 [192.168.1.85:63840] disconnected: connection closed by client.
+2026-12-09 21:05:02: New connection from 192.168.1.85:63841 on port 1883.
+2026-12-09 21:05:02: Client 192.168.1.85 [192.168.1.85:63841] disconnected: connection closed by client.
+2026-12-09 21:05:02: New connection from 192.168.1.85:63842 on port 1883.
+2026-12-09 21:05:02: Client 192.168.1.85 [192.168.1.85:63842] disconnected: connection closed by client.
+2026-12-09 21:05:02: New connection from 192.168.1.85:63843 on port 1883.
+2026-12-09 21:05:02: Client 192.168.1.85 [192.168.1.85:63843] disconnected: connection closed by client.
+2026-12-09 21:05:02: New connection from 192.168.1.85:63844 on port 1883.
+2026-12-09 21:05:02: Client 192.168.1.85 [192.168.1.85:63844] disconnected: connection closed by client.
+2026-12-09 21:05:02: New connection from 192.168.1.85:63845 on port 1883.
+2026-12-09 21:05:02: Client 192.168.1.85 [192.168.1.85:63845] disconnected: connection closed by client.
+2026-12-09 21:05:02: New connection from 192.168.1.85:63846 on port 1883.
+2026-12-09 21:05:02: Client 192.168.1.85 [192.168.1.85:63846] disconnected: connection closed by client.
+2026-12-09 21:10:51: Client planta-1130b1 [192.168.1.85:63799] disconnected.
+2026-12-09 21:14:48: Client gemelo-61073b [::1:54489] disconnected.
+2026-12-09 21:14:50: mosquitto version 2.1.4 terminating
+2026-12-09 21:30:46: mosquitto version 2.1.4 starting
+2026-12-09 21:30:46: Config loaded from config/mosquitto/mosquitto_2pc.conf.
+2026-12-09 21:30:46: Bridge support available.
+2026-12-09 21:30:46: Persistence support available.
+2026-12-09 21:30:46: TLS support available.
+2026-12-09 21:30:46: TLS-PSK support available.
+2026-12-09 21:30:46: Websockets support available.
+2026-12-09 21:30:46: Plugin builtin-security has registered to receive 'basic-auth' events.
+2026-12-09 21:30:46: Plugin builtin-security has registered to receive 'acl-check' events.
+2026-12-09 21:30:46: Opening ipv6 listen socket on port 1883.
+2026-12-09 21:30:46: Opening ipv4 listen socket on port 1883.
+2026-12-09 21:30:46: mosquitto version 2.1.4 running
+2026-12-09 21:30:57: New connection from ::1:61454 on port 1883.
+2026-12-09 21:30:57: New client connected from ::1:61454 as gemelo-e6bad9 (p4, c1, k10, u'gemelo').
+2026-12-09 21:30:57: gemelo-e6bad9 0 cps/motor1/planta/medicion
+2026-12-09 21:30:57: gemelo-e6bad9 1 cps/motor1/planta/conexion
+2026-12-09 21:31:10: New connection from ::1:61470 on port 1883.
+2026-12-09 21:31:10: New client connected from ::1:61470 as dashboard-a18a77 (p4, c1, k10, u'operador').
+2026-12-09 21:31:10: dashboard-a18a77 1 cps/motor1/planta/medicion
+2026-12-09 21:31:10: dashboard-a18a77 1 cps/motor1/gemelo/estado
+2026-12-09 21:31:10: dashboard-a18a77 1 cps/motor1/planta/verdad
+2026-12-09 21:31:10: dashboard-a18a77 1 cps/motor1/gemelo/parametros
+2026-12-09 21:31:10: dashboard-a18a77 1 cps/motor1/gemelo/eventos
+2026-12-09 21:31:10: dashboard-a18a77 1 cps/motor1/planta/conexion
+2026-12-09 21:31:10: dashboard-a18a77 1 cps/motor1/gemelo/conexion
+2026-12-09 21:32:26: New connection from 192.168.1.85:64794 on port 1883.
+2026-12-09 21:32:26: New client connected from 192.168.1.85:64794 as planta-572f7a (p4, c1, k10, u'planta').
+2026-12-09 21:32:26: planta-572f7a 1 cps/motor1/planta/inyeccion
+2026-12-09 21:32:26: planta-572f7a 0 cps/motor1/gemelo/estado
+2026-12-09 21:39:26: Client planta-572f7a [192.168.1.85:64794] disconnected.
+2026-12-09 21:43:57: Client dashboard-a18a77 [::1:61470] disconnected: connection closed by client.
+2026-12-09 21:44:05: mosquitto version 2.1.4 terminating
+2026-12-09 22:00:24: mosquitto version 2.1.4 starting
+2026-12-09 22:00:24: Config loaded from config/mosquitto/mosquitto_2pc.conf.
+2026-12-09 22:00:24: Bridge support available.
+2026-12-09 22:00:24: Persistence support available.
+2026-12-09 22:00:24: TLS support available.
+2026-12-09 22:00:24: TLS-PSK support available.
+2026-12-09 22:00:24: Websockets support available.
+2026-12-09 22:00:24: Plugin builtin-security has registered to receive 'basic-auth' events.
+2026-12-09 22:00:24: Plugin builtin-security has registered to receive 'acl-check' events.
+2026-12-09 22:00:24: Opening ipv6 listen socket on port 1883.
+2026-12-09 22:00:24: Opening ipv4 listen socket on port 1883.
+2026-12-09 22:00:24: mosquitto version 2.1.4 running
+2026-12-09 22:00:35: New connection from ::1:57069 on port 1883.
+2026-12-09 22:00:35: New client connected from ::1:57069 as gemelo-67f0ed (p4, c1, k10, u'gemelo').
+2026-12-09 22:00:35: gemelo-67f0ed 0 cps/motor1/planta/medicion
+2026-12-09 22:00:35: gemelo-67f0ed 1 cps/motor1/planta/conexion
+2026-12-09 22:00:50: New connection from ::1:57083 on port 1883.
+2026-12-09 22:00:50: New client connected from ::1:57083 as dashboard-aaab21 (p4, c1, k10, u'operador').
+2026-12-09 22:00:50: dashboard-aaab21 1 cps/motor1/planta/medicion
+2026-12-09 22:00:50: dashboard-aaab21 1 cps/motor1/gemelo/estado
+2026-12-09 22:00:50: dashboard-aaab21 1 cps/motor1/planta/verdad
+2026-12-09 22:00:50: dashboard-aaab21 1 cps/motor1/gemelo/parametros
+2026-12-09 22:00:50: dashboard-aaab21 1 cps/motor1/gemelo/eventos
+2026-12-09 22:00:50: dashboard-aaab21 1 cps/motor1/planta/conexion
+2026-12-09 22:00:50: dashboard-aaab21 1 cps/motor1/gemelo/conexion
+2026-12-09 22:01:24: New connection from 192.168.1.85:62417 on port 1883.
+2026-12-09 22:01:24: Client planta-3a8530 [192.168.1.85:62417] disconnected: not authorised.
+2026-12-09 22:01:25: New connection from 192.168.1.85:62421 on port 1883.
+2026-12-09 22:01:25: Client planta-3a8530 [192.168.1.85:62421] disconnected: not authorised.
+2026-12-09 22:01:27: New connection from 192.168.1.85:62422 on port 1883.
+2026-12-09 22:01:27: Client planta-3a8530 [192.168.1.85:62422] disconnected: not authorised.
+2026-12-09 22:01:32: New connection from 192.168.1.85:62423 on port 1883.
+2026-12-09 22:01:32: Client planta-3a8530 [192.168.1.85:62423] disconnected: not authorised.
+2026-12-09 22:01:37: New connection from 192.168.1.85:62424 on port 1883.
+2026-12-09 22:01:37: Client planta-3a8530 [192.168.1.85:62424] disconnected: not authorised.
+2026-12-09 22:01:42: New connection from 192.168.1.85:62426 on port 1883.
+2026-12-09 22:01:42: Client planta-3a8530 [192.168.1.85:62426] disconnected: not authorised.
+2026-12-09 22:01:47: New connection from 192.168.1.85:62428 on port 1883.
+2026-12-09 22:01:47: Client planta-3a8530 [192.168.1.85:62428] disconnected: not authorised.
+2026-12-09 22:02:04: New connection from 192.168.1.85:62429 on port 1883.
+2026-12-09 22:02:04: New client connected from 192.168.1.85:62429 as planta-94ef24 (p4, c1, k10, u'planta').
+2026-12-09 22:02:05: planta-94ef24 1 cps/motor1/planta/inyeccion
+2026-12-09 22:02:05: planta-94ef24 0 cps/motor1/gemelo/estado
+2026-12-09 22:30:49: Client gemelo-67f0ed [::1:57069] disconnected.
+2026-12-09 22:30:50: mosquitto version 2.1.4 terminating
+2026-12-09 23:31:02: mosquitto version 2.1.4 starting
+2026-12-09 23:31:02: Config loaded from config/mosquitto/mosquitto_2pc.conf.
+2026-12-09 23:31:02: Bridge support available.
+2026-12-09 23:31:02: Persistence support available.
+2026-12-09 23:31:02: TLS support available.
+2026-12-09 23:31:02: TLS-PSK support available.
+2026-12-09 23:31:02: Websockets support available.
+2026-12-09 23:31:02: Plugin builtin-security has registered to receive 'basic-auth' events.
+2026-12-09 23:31:02: Plugin builtin-security has registered to receive 'acl-check' events.
+2026-12-09 23:31:02: Opening ipv6 listen socket on port 1883.
+2026-12-09 23:31:02: Opening ipv4 listen socket on port 1883.
+2026-12-09 23:31:02: mosquitto version 2.1.4 running
+2026-12-09 23:31:20: New connection from ::1:53083 on port 1883.
+2026-12-09 23:31:20: New client connected from ::1:53083 as gemelo-6cb168 (p4, c1, k10, u'gemelo').
+2026-12-09 23:31:20: gemelo-6cb168 0 cps/motor1/planta/medicion
+2026-12-09 23:31:20: gemelo-6cb168 1 cps/motor1/planta/conexion
+2026-12-09 23:31:32: New connection from ::1:53094 on port 1883.
+2026-12-09 23:31:32: New client connected from ::1:53094 as dashboard-ef7b56 (p4, c1, k10, u'operador').
+2026-12-09 23:31:32: dashboard-ef7b56 1 cps/motor1/planta/medicion
+2026-12-09 23:31:32: dashboard-ef7b56 1 cps/motor1/gemelo/estado
+2026-12-09 23:31:32: dashboard-ef7b56 1 cps/motor1/planta/verdad
+2026-12-09 23:31:32: dashboard-ef7b56 1 cps/motor1/gemelo/parametros
+2026-12-09 23:31:32: dashboard-ef7b56 1 cps/motor1/gemelo/eventos
+2026-12-09 23:31:32: dashboard-ef7b56 1 cps/motor1/planta/conexion
+2026-12-09 23:31:32: dashboard-ef7b56 1 cps/motor1/gemelo/conexion
+2026-12-09 23:31:38: New connection from 192.168.1.85:49727 on port 1883.
+2026-12-09 23:31:38: Client planta-c0f904 [192.168.1.85:49727] disconnected: not authorised.
+2026-12-09 23:31:39: New connection from 192.168.1.85:49730 on port 1883.
+2026-12-09 23:31:39: Client planta-c0f904 [192.168.1.85:49730] disconnected: not authorised.
+2026-12-09 23:31:41: New connection from 192.168.1.85:49731 on port 1883.
+2026-12-09 23:31:41: Client planta-c0f904 [192.168.1.85:49731] disconnected: not authorised.
+2026-12-09 23:31:45: New connection from 192.168.1.85:49733 on port 1883.
+2026-12-09 23:31:45: Client planta-c0f904 [192.168.1.85:49733] disconnected: not authorised.
+2026-12-09 23:32:04: New connection from 192.168.1.85:49734 on port 1883.
+2026-12-09 23:32:04: New client connected from 192.168.1.85:49734 as planta-da0fa6 (p4, c1, k10, u'planta').
+2026-12-09 23:32:04: planta-da0fa6 1 cps/motor1/planta/inyeccion
+2026-12-09 23:32:04: planta-da0fa6 0 cps/motor1/gemelo/estado
+2026-12-09 23:35:09: Client dashboard-ef7b56 [::1:53094] disconnected: connection closed by client.
+2026-12-09 23:35:10: Client gemelo-6cb168 [::1:53083] disconnected.
+2026-12-09 23:35:10: mosquitto version 2.1.4 terminating
+2026-12-09 23:51:46: mosquitto version 2.1.4 starting
+2026-12-09 23:51:46: Config loaded from config/mosquitto/mosquitto_2pc.conf.
+2026-12-09 23:51:46: Bridge support available.
+2026-12-09 23:51:46: Persistence support available.
+2026-12-09 23:51:46: TLS support available.
+2026-12-09 23:51:46: TLS-PSK support available.
+2026-12-09 23:51:46: Websockets support available.
+2026-12-09 23:51:46: Plugin builtin-security has registered to receive 'basic-auth' events.
+2026-12-09 23:51:46: Plugin builtin-security has registered to receive 'acl-check' events.
+2026-12-09 23:51:46: Opening ipv6 listen socket on port 1883.
+2026-12-09 23:51:46: Opening ipv4 listen socket on port 1883.
+2026-12-09 23:51:46: mosquitto version 2.1.4 running
+2026-12-09 23:52:06: New connection from ::1:65440 on port 1883.
+2026-12-09 23:52:06: New client connected from ::1:65440 as gemelo-3fb24b (p4, c1, k10, u'gemelo').
+2026-12-09 23:52:06: gemelo-3fb24b 0 cps/motor1/planta/medicion
+2026-12-09 23:52:06: gemelo-3fb24b 1 cps/motor1/planta/conexion
+2026-12-09 23:52:20: New connection from ::1:52168 on port 1883.
+2026-12-09 23:52:20: New client connected from ::1:52168 as dashboard-0923ac (p4, c1, k10, u'operador').
+2026-12-09 23:52:20: dashboard-0923ac 1 cps/motor1/planta/medicion
+2026-12-09 23:52:20: dashboard-0923ac 1 cps/motor1/gemelo/estado
+2026-12-09 23:52:20: dashboard-0923ac 1 cps/motor1/planta/verdad
+2026-12-09 23:52:20: dashboard-0923ac 1 cps/motor1/gemelo/parametros
+2026-12-09 23:52:20: dashboard-0923ac 1 cps/motor1/gemelo/eventos
+2026-12-09 23:52:20: dashboard-0923ac 1 cps/motor1/planta/conexion
+2026-12-09 23:52:20: dashboard-0923ac 1 cps/motor1/gemelo/conexion
+2026-12-09 23:54:47: New connection from 10.141.34.11:60768 on port 1883.
+2026-12-09 23:54:47: Client planta-678edc [10.141.34.11:60768] disconnected: not authorised.
+2026-12-09 23:54:49: New connection from 10.141.34.11:60771 on port 1883.
+2026-12-09 23:54:49: Client planta-678edc [10.141.34.11:60771] disconnected: not authorised.
+2026-12-09 23:54:51: New connection from 10.141.34.11:59674 on port 1883.
+2026-12-09 23:54:51: Client planta-678edc [10.141.34.11:59674] disconnected: not authorised.
+2026-12-09 23:54:55: New connection from 10.141.34.11:59675 on port 1883.
+2026-12-09 23:54:55: Client planta-678edc [10.141.34.11:59675] disconnected: not authorised.
+2026-12-09 23:55:00: New connection from 10.141.34.11:59676 on port 1883.
+2026-12-09 23:55:00: Client planta-678edc [10.141.34.11:59676] disconnected: not authorised.
+2026-12-09 23:55:13: New connection from 10.141.34.11:59677 on port 1883.
+2026-12-09 23:55:13: Client planta-797d21 [10.141.34.11:59677] disconnected: not authorised.
+2026-12-09 23:55:14: New connection from 10.141.34.11:59680 on port 1883.
+2026-12-09 23:55:14: Client planta-797d21 [10.141.34.11:59680] disconnected: not authorised.
+2026-12-09 23:55:16: New connection from 10.141.34.11:59681 on port 1883.
+2026-12-09 23:55:16: Client planta-797d21 [10.141.34.11:59681] disconnected: not authorised.
+2026-12-09 23:55:20: New connection from 10.141.34.11:59682 on port 1883.
+2026-12-09 23:55:20: Client planta-797d21 [10.141.34.11:59682] disconnected: not authorised.
+2026-12-09 23:55:25: New connection from 10.141.34.11:59683 on port 1883.
+2026-12-09 23:55:25: Client planta-797d21 [10.141.34.11:59683] disconnected: not authorised.
+2026-12-09 23:55:30: New connection from 10.141.34.11:59684 on port 1883.
+2026-12-09 23:55:30: Client planta-797d21 [10.141.34.11:59684] disconnected: not authorised.
+2026-12-09 23:56:07: New connection from 10.141.34.11:59685 on port 1883.
+2026-12-09 23:56:07: Client planta-2a1b97 [10.141.34.11:59685] disconnected: not authorised.
+2026-12-09 23:56:08: New connection from 10.141.34.11:59688 on port 1883.
+2026-12-09 23:56:08: Client planta-2a1b97 [10.141.34.11:59688] disconnected: not authorised.
+2026-12-09 23:56:10: New connection from 10.141.34.11:59689 on port 1883.
+2026-12-09 23:56:10: Client planta-2a1b97 [10.141.34.11:59689] disconnected: not authorised.
+2026-12-09 23:56:59: New connection from 10.141.34.11:59690 on port 1883.
+2026-12-09 23:56:59: Client 10.141.34.11 [10.141.34.11:59690] disconnected: connection closed by client.
+2026-12-09 23:59:02: New connection from 10.141.34.11:59692 on port 1883.
+2026-12-09 23:59:02: Client planta-6cf795 [10.141.34.11:59692] disconnected: not authorised.
+2026-12-09 23:59:04: New connection from 10.141.34.11:59695 on port 1883.
+2026-12-09 23:59:04: Client planta-6cf795 [10.141.34.11:59695] disconnected: not authorised.
+2026-12-09 23:59:06: New connection from 10.141.34.11:59696 on port 1883.
+2026-12-09 23:59:06: Client planta-6cf795 [10.141.34.11:59696] disconnected: not authorised.
+2026-12-09 23:59:10: New connection from 10.141.34.11:59697 on port 1883.
+2026-12-09 23:59:10: Client planta-6cf795 [10.141.34.11:59697] disconnected: not authorised.
+2026-12-09 23:59:15: New connection from 10.141.34.11:59698 on port 1883.
+2026-12-09 23:59:15: Client planta-6cf795 [10.141.34.11:59698] disconnected: not authorised.
+2026-12-09 23:59:20: New connection from 10.141.34.11:59699 on port 1883.
+2026-12-09 23:59:20: Client planta-6cf795 [10.141.34.11:59699] disconnected: not authorised.
+2026-12-09 23:59:25: New connection from 10.141.34.11:59700 on port 1883.
+2026-12-09 23:59:25: Client planta-6cf795 [10.141.34.11:59700] disconnected: not authorised.
+2026-12-09 23:59:30: New connection from 10.141.34.11:59701 on port 1883.
+2026-12-09 23:59:30: Client planta-6cf795 [10.141.34.11:59701] disconnected: not authorised.
+2026-12-09 23:59:35: New connection from 10.141.34.11:59702 on port 1883.
+2026-12-09 23:59:35: Client planta-6cf795 [10.141.34.11:59702] disconnected: not authorised.
+2026-12-09 23:59:40: New connection from 10.141.34.11:59703 on port 1883.
+2026-12-09 23:59:40: Client planta-6cf795 [10.141.34.11:59703] disconnected: not authorised.
+2026-12-10 00:00:10: New connection from 10.141.34.11:59706 on port 1883.
+2026-12-10 00:00:10: New client connected from 10.141.34.11:59706 as planta-a8aab9 (p4, c1, k10, u'planta').
+2026-12-10 00:00:10: planta-a8aab9 1 cps/motor1/planta/inyeccion
+2026-12-10 00:00:10: planta-a8aab9 0 cps/motor1/gemelo/estado
+2026-12-10 00:05:35: Client planta-a8aab9 [10.141.34.11:59706] disconnected.
+2026-12-10 00:05:43: New connection from 10.141.34.11:59715 on port 1883.
+2026-12-10 00:05:43: New client connected from 10.141.34.11:59715 as planta-d76fa0 (p4, c1, k10, u'planta').
+2026-12-10 00:05:43: planta-d76fa0 1 cps/motor1/planta/inyeccion
+2026-12-10 00:05:43: planta-d76fa0 0 cps/motor1/gemelo/estado
+2026-12-10 00:08:26: Client planta-d76fa0 [10.141.34.11:59715] disconnected.
+2026-12-10 00:08:35: New connection from 10.141.34.11:59718 on port 1883.
+2026-12-10 00:08:35: New client connected from 10.141.34.11:59718 as planta-d28064 (p4, c1, k10, u'planta').
+2026-12-10 00:08:35: planta-d28064 1 cps/motor1/planta/inyeccion
+2026-12-10 00:08:35: planta-d28064 0 cps/motor1/gemelo/estado
+2026-12-10 00:10:57: Client planta-d28064 [10.141.34.11:59718] disconnected.
+2026-12-10 00:11:02: Client gemelo-3fb24b [::1:65440] disconnected.
+2026-12-10 00:11:14: New connection from ::1:65258 on port 1883.
+2026-12-10 00:11:14: New client connected from ::1:65258 as gemelo-58f9f2 (p4, c1, k10, u'gemelo').
+2026-12-10 00:11:14: gemelo-58f9f2 0 cps/motor1/planta/medicion
+2026-12-10 00:11:14: gemelo-58f9f2 1 cps/motor1/planta/conexion
+2026-12-10 00:11:21: New connection from 10.141.34.11:59728 on port 1883.
+2026-12-10 00:11:21: New client connected from 10.141.34.11:59728 as planta-2dcc43 (p4, c1, k10, u'planta').
+2026-12-10 00:11:21: planta-2dcc43 1 cps/motor1/planta/inyeccion
+2026-12-10 00:11:21: planta-2dcc43 0 cps/motor1/gemelo/estado
+2026-12-10 00:18:21: Client planta-2dcc43 [10.141.34.11:59728] disconnected.
+2026-12-10 00:18:56: Client gemelo-58f9f2 [::1:65258] disconnected.
+2026-12-10 00:18:58: mosquitto version 2.1.4 terminating

@@ -1,0 +1,133 @@
+{
+  "resumen": {
+    "duracion_s": 419.95,
+    "cambios_reales": 4,
+    "cambios_detectados": 4,
+    "cambios_absorbidos": 0,
+    "detecciones_totales": 9,
+    "recalibraciones": 9,
+    "falsas_alarmas": 0,
+    "falsas_alarmas_por_hora": 0.0,
+    "retardo_medio_s": 2.4249999999999936,
+    "retardo_max_s": 8.349999999999994,
+    "fraccion_tiempo_monitoreo": 0.8015476190476191,
+    "error_final_pct": {
+      "R": 0.027058763205911607,
+      "L": 0.36088118704530325,
+      "K": 0.12277648496603621,
+      "J": 0.042421010024562555,
+      "b": 0.0504124279099849
+    },
+    "mensajes_perdidos": 0,
+    "mensajes_rechazados": 0
+  },
+  "por_cambio": [
+    {
+      "t_inicio": 60.0,
+      "param": "J",
+      "factor": 1.6,
+      "tipo": "escalon",
+      "desc": "Se acopla una carga (aumenta la inercia)",
+      "detectado": true,
+      "absorbido": false,
+      "n_recalibraciones": 1,
+      "retardo_deteccion_s": 1.0499999999999972,
+      "error_instante_estimado_s": 0.7999999999999972,
+      "disparado_por": "CUSUM",
+      "tiempo_hasta_recalibrar_s": 8.75,
+      "error_param_cambiado_pct": 0.171957415035906,
+      "error_max_pct": 0.3306256356235826
+    },
+    {
+      "t_inicio": 120.0,
+      "param": "R",
+      "factor": 1.4,
+      "tipo": "rampa",
+      "desc": "Calentamiento del bobinado",
+      "detectado": true,
+      "absorbido": false,
+      "n_recalibraciones": 6,
+      "retardo_deteccion_s": 8.349999999999994,
+      "error_instante_estimado_s": 7.5,
+      "disparado_por": "DI",
+      "tiempo_hasta_recalibrar_s": 15.449999999999989,
+      "error_param_cambiado_pct": 0.34303388321306194,
+      "error_max_pct": 1.2344747731650507
+    },
+    {
+      "t_inicio": 240.0,
+      "param": "b",
+      "factor": 2.0,
+      "tipo": "escalon",
+      "desc": "Falla incipiente de rodamiento",
+      "detectado": true,
+      "absorbido": false,
+      "n_recalibraciones": 1,
+      "retardo_deteccion_s": 0.09999999999999432,
+      "error_instante_estimado_s": 0.04999999999998295,
+      "disparado_por": "CUSUM",
+      "tiempo_hasta_recalibrar_s": 8.0,
+      "error_param_cambiado_pct": 0.055500621630089064,
+      "error_max_pct": 1.1060565709261172
+    },
+    {
+      "t_inicio": 300.0,
+      "param": "K",
+      "factor": 0.8,
+      "tipo": "escalon",
+      "desc": "Desmagnetizacion parcial de imanes",
+      "detectado": true,
+      "absorbido": false,
+      "n_recalibraciones": 1,
+      "retardo_deteccion_s": 0.19999999999998863,
+      "error_instante_estimado_s": 0.05000000000001137,
+      "disparado_por": "CUSUM",
+      "tiempo_hasta_recalibrar_s": 8.0,
+      "error_param_cambiado_pct": 0.12277648496603621,
+      "error_max_pct": 0.36088118704530325
+    }
+  ],
+  "qos": {
+    "latencia_red_ms": {
+      "n": 8400,
+      "p50": 2508.51309299469,
+      "p95": 2536.3314986228925,
+      "p99": 2761.273651123047,
+      "max": 2840.9719467163086,
+      "media": 2516.859193841616
+    },
+    "latencia_total_ms": {
+      "n": 8400,
+      "p50": 2508.662462234497,
+      "p95": 2536.450779438017,
+      "p99": 2761.6496562957764,
+      "max": 2841.115951538086,
+      "media": 2517.0104334467933
+    },
+    "rtt_ms": {
+      "n": 8398,
+      "p50": 9.42695140838623,
+      "p95": 59.15116071701042,
+      "p99": 264.69063043594366,
+      "max": 365.19813537597656,
+      "media": 20.622924754494115
+    },
+    "muestras_publicadas": 8400,
+    "muestras_procesadas": 8400,
+    "perdida_pct": 0.0,
+    "inicio": "2026-12-10 00:11:18.547",
+    "fin": "2026-12-10 00:18:18.498"
+  },
+  "falsas_alarmas_t": [],
+  "kpi": {
+    "KPI1_tasa_deteccion": 100.0,
+    "KPI2_retardo_mediana": 0.6249999999999929,
+    "KPI2_retardo_p90": 6.159999999999997,
+    "KPI3_falsas_alarmas": 0.0,
+    "KPI4_error_mediana": 0.1473669500009711,
+    "KPI4_error_p90": 0.29171094275991516,
+    "KPI5_recuperacion_mediana": 8.375,
+    "KPI6_latencia_p99": 264.69063043594366,
+    "KPI7_perdida": 0.0
+  }
+}
